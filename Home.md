@@ -1,1 +1,1 @@
-Welcome to the jandy wiki!
+GETTING STARTED
