@@ -27,7 +27,28 @@ If you want to see detailed profiling result of the build, push the ‘More’ b
 
 [[images/result.png]]
 
-## 4. How to write .jandy.yml
+## 4. How to add 'jandy script' to .travis.yml
+```
+language: java
+jdk:
+  - oraclejdk7
+
+install:
+  - mvn -DskipTests=true install
+  - sudo pip install http://jandy.io/jandy-python.zip
+script:
+  - mvn clean package
+  - jandy
+```
+This example is 'jcooky/jasypt-test/'s .travis.yml file. This file has jandy-python installation and running jandy script.
+
+* Installation of jandy-python: <br>
+http://jandy.io/jandy-python.zip is packaging of the jandy-python. We use 'pip install' for installation of it.
+* Running jandy script: <br>
+This is simple. You only require to run the 'jandy'
+
+
+## 5. How to write .jandy.yml
 You must add .jandy.yml to project for profiling by Jandy.
 
 .jandy.yml has the properties below.
